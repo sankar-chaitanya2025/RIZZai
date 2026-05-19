@@ -228,6 +228,26 @@ class FlowCoordinator(
     }
 
     /**
+     * Auto-promote conversation stage based on engagement score.
+     * Stages: opener -> building -> escalating -> close
+     * Called after each successful suggestion generation to keep AI context fresh.
+     */
+    fun maybePromoteStage(profile: com.rizzai.app.db.Profile): com.rizzai.app.db.Profile {
+        val currentStage = profile.conversationStage
+        val score = profile.engagementScore
+        val newStage = when (currentStage) {
+            "opener"     -> if (score >= 6) "building" else currentStage
+            "building"   -> if (score >= 7) "escalating" else currentStage
+            "escalating" -> if (score >= 9) "close" else currentStage
+            else         -> currentStage
+        }
+        return if (newStage != currentStage) {
+            Log.d(TAG, "Stage promoted: $currentStage -> $newStage (score=$score)")
+            profile.copy(conversationStage = newStage)
+        } else profile
+    }
+
+    /**
      * Copy a suggestion to clipboard and update profile sent log.
      */
     fun copySuggestion(text: String) {
