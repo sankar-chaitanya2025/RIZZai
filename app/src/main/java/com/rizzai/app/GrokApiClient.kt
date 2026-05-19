@@ -27,9 +27,12 @@ class GrokApiClient(private val context: Context) {
         private const val TAG = "GrokApiClient"
         private const val BASE_URL = "https://api.x.ai/v1/chat/completions"
         private const val MODEL = "grok-3-mini"
-        private const val MAX_TOKENS = 350
+        private const val MODEL_FAST = "grok-3-mini"
+        private const val MODEL_FULL = "grok-3"
+        private const val MAX_TOKENS = 400  // Increased from 350 for richer replies
         private const val ENCRYPTED_PREFS_FILE = "rizzai_secure_prefs"
         private const val KEY_API_KEY = "grok_api_key"
+        private const val KEY_USE_FULL_MODEL = "use_full_model"
     }
 
     private val gson = Gson()
