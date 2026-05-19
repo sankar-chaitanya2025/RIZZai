@@ -480,12 +480,26 @@ class OverlayService : Service() {
             PendingIntent.FLAG_IMMUTABLE
         )
 
+        val stopIntent = PendingIntent.getService(
+            this,
+            1,
+            Intent(this, OverlayService::class.java).apply { action = "STOP" },
+            PendingIntent.FLAG_IMMUTABLE
+        )
+
         return Notification.Builder(this, CHANNEL_ID)
             .setContentTitle(getString(R.string.notification_title))
             .setContentText(getString(R.string.notification_text))
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentIntent(pendingIntent)
             .setOngoing(true)
+            .addAction(
+                Notification.Action.Builder(
+                    null,
+                    "Open RizzAI",
+                    pendingIntent
+                ).build()
+            )
             .build()
     }
 }
