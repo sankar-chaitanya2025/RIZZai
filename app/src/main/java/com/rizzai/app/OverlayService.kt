@@ -16,9 +16,13 @@ import android.media.Image
 import android.media.ImageReader
 import android.media.projection.MediaProjection
 import android.media.projection.MediaProjectionManager
+import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
 import android.util.DisplayMetrics
 import android.util.Log
 import android.view.Gravity
@@ -194,6 +198,9 @@ class OverlayService : Service() {
         if (isCapturing) return
         isCapturing = true
 
+        // Haptic feedback — short crisp tap
+        triggerHaptic()
+
         if (mediaProjection == null) {
             Toast.makeText(this, getString(R.string.capture_permission_needed), Toast.LENGTH_SHORT).show()
             showErrorState()
@@ -207,6 +214,31 @@ class OverlayService : Service() {
         mainHandler.postDelayed({
             captureScreen()
         }, 100)
+    }
+
+    /**
+     * Trigger a short haptic pulse on button tap for satisfying tactile feedback.
+     */
+    private fun triggerHaptic() {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val vm = getSystemService(VIBRATOR_MANAGER_SERVICE) as VibratorManager
+                vm.defaultVibrator.vibrate(
+                    VibrationEffect.createOneShot(40, VibrationEffect.DEFAULT_AMPLITUDE)
+                )
+            } else {
+                @Suppress("DEPRECATION")
+                val v = getSystemService(VIBRATOR_SERVICE) as Vibrator
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    v.vibrate(VibrationEffect.createOneShot(40, VibrationEffect.DEFAULT_AMPLITUDE))
+                } else {
+                    @Suppress("DEPRECATION")
+                    v.vibrate(40)
+                }
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "Haptic feedback unavailable", e)
+        }
     }
 
     // ──────────────────────────────────────
