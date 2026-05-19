@@ -25,7 +25,16 @@ object ChatParser {
         "send", "type a message", "message…", "message...",
         "active now", "online", "delivered", "seen", "read",
         "yesterday", "today", "typing", "last seen",
-        "replying to", "forwarded", "edited"
+        "replying to", "forwarded", "edited",
+        // Instagram DM chrome
+        "send message", "react", "reply", "more",
+        // WhatsApp chrome
+        "voice message", "audio", "photo", "video",
+        // Tinder / Bumble
+        "keep the conversation going", "say something",
+        "match", "super like", "boost",
+        // Generic status
+        "muted", "blocked", "follow", "following"
     )
 
     // Regex for purely numeric/time strings like "2:34", "12:00 PM", "Yesterday"
