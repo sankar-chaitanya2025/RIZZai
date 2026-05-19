@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AlphaAnimation
+import android.view.animation.ScaleAnimation
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -107,9 +108,11 @@ class SuggestionsBottomSheet : BottomSheetDialogFragment() {
             view.findViewById<TextView>(textId).text = suggestion.replyText
             view.findViewById<TextView>(whyId).text = suggestion.whyText
 
-            view.findViewById<TextView>(copyId).setOnClickListener {
+            val copyBtn = view.findViewById<TextView>(copyId)
+            copyBtn.setOnClickListener {
+                // Scale-down then scale-up animation for satisfying copy feel
+                animateCopyButton(copyBtn)
                 coordinator.copySuggestion(suggestion.replyText)
-                // Dismiss after delay
                 Handler(Looper.getMainLooper()).postDelayed({ dismiss() }, 600)
             }
         }
@@ -118,6 +121,31 @@ class SuggestionsBottomSheet : BottomSheetDialogFragment() {
         val fadeIn = AlphaAnimation(0f, 1f).apply { duration = 200 }
         cardsContainer.startAnimation(fadeIn)
         cardsContainer.visibility = View.VISIBLE
+    }
+
+    /**
+     * Satisfying scale-bounce animation on copy button tap.
+     */
+    private fun animateCopyButton(view: View) {
+        val scaleDown = ScaleAnimation(
+            1f, 0.88f, 1f, 0.88f,
+            ScaleAnimation.RELATIVE_TO_SELF, 0.5f,
+            ScaleAnimation.RELATIVE_TO_SELF, 0.5f
+        ).apply { duration = 80 }
+
+        val scaleUp = ScaleAnimation(
+            0.88f, 1f, 0.88f, 1f,
+            ScaleAnimation.RELATIVE_TO_SELF, 0.5f,
+            ScaleAnimation.RELATIVE_TO_SELF, 0.5f
+        ).apply {
+            duration = 120
+            startOffset = 80
+        }
+
+        view.startAnimation(scaleDown)
+        Handler(Looper.getMainLooper()).postDelayed({
+            view.startAnimation(scaleUp)
+        }, 80)
     }
 
     private fun showErrorState(view: View, message: String) {
