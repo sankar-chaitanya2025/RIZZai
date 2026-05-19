@@ -64,23 +64,30 @@ Why: {one line explanation}"""
 
     /**
      * Update profile metrics after a conversation session.
-     * Adjusts engagement score based on her reply length and content.
+     * Adjusts engagement score based on multiple message quality signals.
      */
     fun updateProfileAfterSession(profile: Profile, herLastMessage: String): Profile {
-        var newScore = profile.engagementScore
+        var delta = 0
+        val words = herLastMessage.trim().split(" ").filter { it.isNotEmpty() }
 
-        // Short replies indicate lower engagement
-        if (herLastMessage.split(" ").size < 5) {
-            newScore -= 1
-        }
+        // Very short reply = disengaged
+        if (words.size < 3) delta -= 1
 
-        // Questions indicate high engagement
-        if (herLastMessage.contains("?")) {
-            newScore += 2
-        }
+        // Medium reply = neutral / good
+        if (words.size in 5..15) delta += 1
+
+        // Long reply = highly engaged
+        if (words.size > 15) delta += 2
+
+        // Questions show curiosity — big positive signal
+        if (herLastMessage.contains("?")) delta += 2
+
+        // Emojis signal warmth and playfulness
+        val emojiCount = herLastMessage.count { it.code > 0xFFFF || it in '\uD800'..'\uDFFF' }
+        if (emojiCount > 0) delta += 1
 
         // Clamp between 1 and 10
-        newScore = newScore.coerceIn(1, 10)
+        val newScore = (profile.engagementScore + delta).coerceIn(1, 10)
 
         return profile.copy(
             engagementScore = newScore,
