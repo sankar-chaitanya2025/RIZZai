@@ -17,6 +17,9 @@
     <!-- POST_NOTIFICATIONS for Android 13+ foreground service notification -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- Haptic feedback on overlay button tap -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
     <application
         android:name=".RizzAIApplication"
         android:allowBackup="false"
