@@ -1,5 +1,11 @@
 # ⚡ RizzAI
 
+![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)
+![API](https://img.shields.io/badge/API-26%2B-brightgreen)
+![Language](https://img.shields.io/badge/language-Kotlin-7F52FF?logo=kotlin&logoColor=white)
+![Model](https://img.shields.io/badge/AI-Grok%203%20Mini-000000?logo=x&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-blue)
+
 > *Because "hey" is not a personality.*
 
 An Android app that reads your chat screen, sends it to an AI, and gives you 3 actually-good replies — while you panic in real time.
