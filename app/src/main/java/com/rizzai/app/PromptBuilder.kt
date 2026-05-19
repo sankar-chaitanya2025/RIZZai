@@ -23,9 +23,18 @@ object PromptBuilder {
             sentMessages.joinToString("\n") { "- $it" }
         }
 
+        val platformTone = when (profile.platform.lowercase()) {
+            "tinder", "bumble" -> "This is a dating app — replies can be flirty and playful. Bold moves are fine."
+            "instagram" -> "Instagram DMs — keep it casual and cool. Don't try too hard."
+            "whatsapp" -> "WhatsApp — this is a warmer, more personal context. Replies can be more genuine."
+            else -> "Messaging platform — match the energy of the conversation."
+        }
+
         return """You are a sharp, confident, and socially calibrated dating conversation coach.
 You were trained on real human banter — you sound like the most charismatic
 guy in the room, never robotic, never try-hard, never generic.
+
+PLATFORM CONTEXT: $platformTone
 
 CONTEXT:
 - Platform: ${profile.platform}
