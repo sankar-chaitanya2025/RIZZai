@@ -43,7 +43,7 @@ class GrokApiClient(private val context: Context) {
     }
 
     /**
-     * Get suggestions from Grok API.
+     * Get suggestions from Grok API with one automatic retry on network failure.
      *
      * @param systemPrompt The system prompt with profile context
      * @param chatText The formatted chat conversation
@@ -52,6 +52,15 @@ class GrokApiClient(private val context: Context) {
     fun getSuggestions(
         systemPrompt: String,
         chatText: String,
+        callback: (Result<String>) -> Unit
+    ) {
+        getSuggestionsInternal(systemPrompt, chatText, retryCount = 0, callback)
+    }
+
+    private fun getSuggestionsInternal(
+        systemPrompt: String,
+        chatText: String,
+        retryCount: Int,
         callback: (Result<String>) -> Unit
     ) {
         val apiKey = getApiKey()
@@ -74,10 +83,15 @@ class GrokApiClient(private val context: Context) {
 
         client.newCall(request).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
-                Log.e(TAG, "API call failed", e)
-                callback(Result.failure(
-                    IOException("Network error. Check your connection and try again.")
-                ))
+                Log.e(TAG, "API call failed (attempt ${retryCount + 1})", e)
+                if (retryCount < 1) {
+                    Log.d(TAG, "Retrying after network failure...")
+                    getSuggestionsInternal(systemPrompt, chatText, retryCount + 1, callback)
+                } else {
+                    callback(Result.failure(
+                        IOException("Network error. Check your connection and try again.")
+                    ))
+                }
             }
 
             override fun onResponse(call: Call, response: Response) {
