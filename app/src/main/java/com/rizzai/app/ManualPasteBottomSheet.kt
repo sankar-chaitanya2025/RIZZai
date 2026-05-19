@@ -1,5 +1,7 @@
 package com.rizzai.app
 
+import android.content.ClipboardManager
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -33,6 +35,9 @@ class ManualPasteBottomSheet : BottomSheetDialogFragment() {
         val inputText = view.findViewById<TextInputEditText>(R.id.input_paste_text)
         val btnCancel = view.findViewById<MaterialButton>(R.id.btn_cancel_paste)
         val btnGetSuggestions = view.findViewById<MaterialButton>(R.id.btn_get_suggestions_paste)
+
+        // Auto-fill from clipboard if it has text content
+        autoFillFromClipboard(inputText)
 
         btnCancel.setOnClickListener { dismiss() }
 
@@ -81,6 +86,26 @@ class ManualPasteBottomSheet : BottomSheetDialogFragment() {
                 override fun onShowManualPaste() {} // Already here
                 override fun onResetButton() {}
             })
+        }
+    }
+
+    /**
+     * Auto-fills the input field from clipboard if it contains plain text.
+     * Saves the user the extra paste step — small UX win.
+     */
+    private fun autoFillFromClipboard(input: TextInputEditText) {
+        try {
+            val clipboard = requireContext()
+                .getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            val clip = clipboard.primaryClip ?: return
+            if (clip.itemCount == 0) return
+            val text = clip.getItemAt(0).coerceToText(requireContext()).toString().trim()
+            if (text.isNotEmpty() && input.text.isNullOrEmpty()) {
+                input.setText(text)
+                input.setSelection(text.length) // cursor to end
+            }
+        } catch (e: Exception) {
+            // Clipboard access can fail on some ROMs — fail silently
         }
     }
 
