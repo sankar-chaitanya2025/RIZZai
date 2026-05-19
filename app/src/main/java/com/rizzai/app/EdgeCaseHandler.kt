@@ -70,7 +70,17 @@ object EdgeCaseHandler {
 
         // 5. COLD_CONVO_REVIVAL: No interaction for 48+ hours
         val hoursSinceLastMessage = (System.currentTimeMillis() - profile.lastMessageTimestamp)
-        if (hoursSinceLastMessage > 172_800_000L) { // 48 hours in ms
+        val fortyEightHours = 172_800_000L
+        val oneWeek = 604_800_000L
+
+        if (hoursSinceLastMessage > oneWeek) {
+            // Gone cold for a week+ — needs a strong pattern interrupt
+            return EdgeCaseResult(
+                shouldProceed = true,
+                overrideStage = "revival",
+                contextNote = "She hasn't replied in over a week. Open with something unexpected — an observation, a callback to a shared memory, or a genuine question. No 'hey' openers."
+            )
+        } else if (hoursSinceLastMessage > fortyEightHours) {
             return EdgeCaseResult(
                 shouldProceed = true,
                 overrideStage = "revival"
