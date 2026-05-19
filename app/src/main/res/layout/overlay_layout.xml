@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Floating overlay button — rendered by WindowManager over all apps -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/overlay_root"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <!-- Main circular button -->
+    <FrameLayout
+        android:id="@+id/overlay_button"
+        android:layout_width="@dimen/overlay_button_size"
+        android:layout_height="@dimen/overlay_button_size"
+        android:background="@drawable/circle_button_bg"
+        android:elevation="@dimen/overlay_elevation"
+        android:clickable="true"
+        android:focusable="true">
+
+        <!-- Lightning bolt icon — visible in default state -->
+        <ImageView
+            android:id="@+id/overlay_icon"
+            android:layout_width="@dimen/overlay_icon_size"
+            android:layout_height="@dimen/overlay_icon_size"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_lightning"
+            android:contentDescription="RizzAI"
+            android:visibility="visible" />
+
+        <!-- Loading spinner — visible during API call -->
+        <ProgressBar
+            android:id="@+id/overlay_loading"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/white"
+            android:visibility="gone"
+            style="?android:attr/progressBarStyleSmall" />
+
+    </FrameLayout>
+
+</FrameLayout>

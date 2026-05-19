@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Profile Creation Bottom Sheet -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/rounded_bottom_sheet"
+    android:padding="@dimen/bottom_sheet_padding">
+
+    <!-- Drag handle -->
+    <View
+        android:layout_width="@dimen/drag_handle_width"
+        android:layout_height="@dimen/drag_handle_height"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/drag_handle"
+        android:layout_marginBottom="@dimen/spacing_xl" />
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/profile_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/who_talking_to"
+        android:textSize="20sp"
+        android:textColor="@color/navy_primary"
+        android:fontFamily="sans-serif-bold"
+        android:layout_marginBottom="@dimen/spacing_xl" />
+
+    <!-- Name / Username -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/input_name_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spacing_lg"
+        style="@style/Widget.RizzAI.TextInput"
+        android:hint="Name / Username">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/input_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/name_hint"
+            android:inputType="textPersonName"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Platform selector -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Platform"
+        android:textSize="14sp"
+        android:textColor="@color/grey_dark"
+        android:fontFamily="sans-serif-medium"
+        android:layout_marginBottom="@dimen/spacing_sm" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/chip_group_platform"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spacing_lg"
+        app:singleSelection="true"
+        app:selectionRequired="true">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_instagram"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Instagram"
+            style="@style/Widget.RizzAI.Chip.Platform"
+            android:checked="true" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_whatsapp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="WhatsApp"
+            style="@style/Widget.RizzAI.Chip.Platform" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_tinder"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tinder"
+            style="@style/Widget.RizzAI.Chip.Platform" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_bumble"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Bumble"
+            style="@style/Widget.RizzAI.Chip.Platform" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_other"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Other"
+            style="@style/Widget.RizzAI.Chip.Platform" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <!-- How did you meet? -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/input_how_met_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spacing_lg"
+        style="@style/Widget.RizzAI.TextInput"
+        android:hint="How did you meet? (optional)">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/input_how_met"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/how_met_hint"
+            android:inputType="text"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Her interests -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/input_interests_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spacing_xl"
+        style="@style/Widget.RizzAI.TextInput"
+        android:hint="Her interests (optional)">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/input_interests"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/interests_hint"
+            android:inputType="text"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Save button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_save_profile"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/save_get_suggestions"
+        style="@style/Widget.RizzAI.Button.Navy"
+        android:layout_marginBottom="@dimen/spacing_sm" />
+
+    <!-- Privacy note -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/stored_locally"
+        android:textSize="12sp"
+        android:textColor="@color/grey_text"
+        android:textAlignment="center"
+        android:layout_marginBottom="@dimen/spacing_lg" />
+
+</LinearLayout>

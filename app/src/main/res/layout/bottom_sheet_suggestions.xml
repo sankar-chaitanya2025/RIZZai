@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Suggestions Bottom Sheet — Core product UI -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/rounded_bottom_sheet"
+    android:padding="@dimen/bottom_sheet_padding">
+
+    <!-- Drag handle -->
+    <View
+        android:layout_width="@dimen/drag_handle_width"
+        android:layout_height="@dimen/drag_handle_height"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/drag_handle"
+        android:layout_marginBottom="@dimen/spacing_lg" />
+
+    <!-- Header row -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spacing_xl">
+
+        <!-- Left: Logo + title -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_gravity="start|center_vertical">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_lightning_navy"
+                android:contentDescription="RizzAI"
+                android:layout_marginEnd="@dimen/spacing_sm" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textSize="18sp"
+                android:textColor="@color/navy_primary"
+                android:fontFamily="sans-serif-bold" />
+        </LinearLayout>
+
+        <!-- Right: Close button -->
+        <ImageView
+            android:id="@+id/btn_close"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="end|center_vertical"
+            android:src="@drawable/ic_close"
+            android:padding="4dp"
+            android:contentDescription="Close"
+            android:background="?attr/selectableItemBackgroundBorderless" />
+    </FrameLayout>
+
+    <!-- Loading state container -->
+    <LinearLayout
+        android:id="@+id/loading_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="visible">
+
+        <!-- Skeleton card 1 -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:background="@color/shimmer_base"
+            android:layout_marginBottom="@dimen/card_spacing" />
+
+        <!-- Skeleton card 2 -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:background="@color/shimmer_base"
+            android:layout_marginBottom="@dimen/card_spacing" />
+
+        <!-- Skeleton card 3 -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:background="@color/shimmer_base"
+            android:layout_marginBottom="@dimen/spacing_md" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/reading_vibe"
+            android:textSize="14sp"
+            android:textColor="@color/grey_text"
+            android:textAlignment="center"
+            android:layout_marginBottom="@dimen/spacing_lg" />
+    </LinearLayout>
+
+    <!-- Loaded state — 3 suggestion cards -->
+    <LinearLayout
+        android:id="@+id/cards_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <!-- Card 1: Playful -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_playful"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/card_spacing"
+            app:cardCornerRadius="@dimen/card_corner_radius"
+            app:cardElevation="@dimen/card_elevation"
+            app:contentPadding="@dimen/card_padding">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Badge + Copy row -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_sm">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/playful_label"
+                        android:textSize="@dimen/text_badge"
+                        android:textColor="@color/playful_green"
+                        android:fontFamily="sans-serif-bold"
+                        android:background="@drawable/badge_playful_bg"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="3dp"
+                        android:layout_gravity="start" />
+
+                    <TextView
+                        android:id="@+id/btn_copy_playful"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/copy"
+                        android:textSize="@dimen/text_badge"
+                        android:textColor="@color/navy_primary"
+                        android:fontFamily="sans-serif-medium"
+                        android:background="@drawable/outlined_button_navy"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="4dp"
+                        android:layout_gravity="end"
+                        android:clickable="true"
+                        android:focusable="true" />
+                </FrameLayout>
+
+                <!-- Reply text -->
+                <TextView
+                    android:id="@+id/text_playful"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/text_body"
+                    android:textColor="@color/navy_primary"
+                    android:lineSpacingMultiplier="1.3"
+                    android:layout_marginBottom="@dimen/spacing_sm" />
+
+                <!-- Why coaching note -->
+                <TextView
+                    android:id="@+id/why_playful"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/text_caption"
+                    android:textColor="@color/grey_text"
+                    android:fontFamily="sans-serif"
+                    android:textStyle="italic"
+                    android:lineSpacingMultiplier="1.2" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Card 2: Direct -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_direct"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/card_spacing"
+            app:cardCornerRadius="@dimen/card_corner_radius"
+            app:cardElevation="@dimen/card_elevation"
+            app:contentPadding="@dimen/card_padding">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_sm">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/direct_reply_label"
+                        android:textSize="@dimen/text_badge"
+                        android:textColor="@color/direct_navy"
+                        android:fontFamily="sans-serif-bold"
+                        android:background="@drawable/badge_direct_bg"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="3dp"
+                        android:layout_gravity="start" />
+
+                    <TextView
+                        android:id="@+id/btn_copy_direct"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/copy"
+                        android:textSize="@dimen/text_badge"
+                        android:textColor="@color/navy_primary"
+                        android:fontFamily="sans-serif-medium"
+                        android:background="@drawable/outlined_button_navy"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="4dp"
+                        android:layout_gravity="end"
+                        android:clickable="true"
+                        android:focusable="true" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/text_direct"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/text_body"
+                    android:textColor="@color/navy_primary"
+                    android:lineSpacingMultiplier="1.3"
+                    android:layout_marginBottom="@dimen/spacing_sm" />
+
+                <TextView
+                    android:id="@+id/why_direct"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/text_caption"
+                    android:textColor="@color/grey_text"
+                    android:fontFamily="sans-serif"
+                    android:textStyle="italic"
+                    android:lineSpacingMultiplier="1.2" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Card 3: Chill -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_chill"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_md"
+            app:cardCornerRadius="@dimen/card_corner_radius"
+            app:cardElevation="@dimen/card_elevation"
+            app:contentPadding="@dimen/card_padding">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_sm">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/chill_label"
+                        android:textSize="@dimen/text_badge"
+                        android:textColor="@color/chill_grey"
+                        android:fontFamily="sans-serif-bold"
+                        android:background="@drawable/badge_chill_bg"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="3dp"
+                        android:layout_gravity="start" />
+
+                    <TextView
+                        android:id="@+id/btn_copy_chill"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/copy"
+                        android:textSize="@dimen/text_badge"
+                        android:textColor="@color/navy_primary"
+                        android:fontFamily="sans-serif-medium"
+                        android:background="@drawable/outlined_button_navy"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="4dp"
+                        android:layout_gravity="end"
+                        android:clickable="true"
+                        android:focusable="true" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/text_chill"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/text_body"
+                    android:textColor="@color/navy_primary"
+                    android:lineSpacingMultiplier="1.3"
+                    android:layout_marginBottom="@dimen/spacing_sm" />
+
+                <TextView
+                    android:id="@+id/why_chill"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/text_caption"
+                    android:textColor="@color/grey_text"
+                    android:fontFamily="sans-serif"
+                    android:textStyle="italic"
+                    android:lineSpacingMultiplier="1.2" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+
+    <!-- Error state -->
+    <LinearLayout
+        android:id="@+id/error_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone"
+        android:padding="@dimen/spacing_xl">
+
+        <TextView
+            android:id="@+id/error_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/error_no_suggestions"
+            android:textSize="15sp"
+            android:textColor="@color/grey_dark"
+            android:textAlignment="center"
+            android:layout_marginBottom="@dimen/spacing_lg" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_try_again"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/try_again"
+            style="@style/Widget.RizzAI.Button.Navy"
+            android:layout_marginBottom="@dimen/spacing_sm" />
+
+        <TextView
+            android:id="@+id/btn_paste_manually"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/paste_manually"
+            android:textSize="13sp"
+            android:textColor="@color/grey_text"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="@dimen/spacing_sm" />
+    </LinearLayout>
+
+    <!-- Footer -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_sm">
+
+        <TextView
+            android:id="@+id/btn_switch_person"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/switch_person"
+            android:textSize="13sp"
+            android:textColor="@color/grey_text"
+            android:layout_gravity="start"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="@dimen/spacing_xs" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/powered_by"
+            android:textSize="12sp"
+            android:textColor="@color/grey_text"
+            android:layout_gravity="end" />
+    </FrameLayout>
+
+</LinearLayout>

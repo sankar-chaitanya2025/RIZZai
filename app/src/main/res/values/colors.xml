@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Brand Colors -->
+    <color name="navy_primary">#FF1A1A2E</color>
+    <color name="navy_dark">#FF0F0F1A</color>
+    <color name="navy_light">#FF2D2D4A</color>
+
+    <!-- Accent Colors -->
+    <color name="white">#FFFFFFFF</color>
+    <color name="off_white">#FFF8F8FC</color>
+    <color name="grey_light">#FFE8E8EE</color>
+    <color name="grey_medium">#FF9E9EB0</color>
+    <color name="grey_dark">#FF6B6B7B</color>
+    <color name="grey_text">#FF8A8A9A</color>
+
+    <!-- Status Colors -->
+    <color name="green_active">#FF34C759</color>
+    <color name="green_light">#FFE8F9ED</color>
+    <color name="red_error">#FFFF3B30</color>
+    <color name="red_light">#FFFCE8E8</color>
+    <color name="amber_warning">#FFFFCC00</color>
+    <color name="amber_light">#FFFFF8E1</color>
+
+    <!-- Badge Colors -->
+    <color name="playful_green">#FF34C759</color>
+    <color name="playful_green_bg">#FFE8F9ED</color>
+    <color name="direct_navy">#FF1A1A2E</color>
+    <color name="direct_navy_bg">#FFE8E8F0</color>
+    <color name="chill_grey">#FF9E9EB0</color>
+    <color name="chill_grey_bg">#FFF0F0F5</color>
+
+    <!-- Platform Badge Colors -->
+    <color name="instagram_purple">#FFE1306C</color>
+    <color name="whatsapp_green">#FF25D366</color>
+    <color name="tinder_coral">#FFFF6B6B</color>
+    <color name="bumble_yellow">#FFFFC629</color>
+
+    <!-- Engagement Bar Colors -->
+    <color name="engagement_low">#FFFF3B30</color>
+    <color name="engagement_mid">#FFFFCC00</color>
+    <color name="engagement_high">#FF34C759</color>
+
+    <!-- Shimmer -->
+    <color name="shimmer_base">#FFE8E8EE</color>
+    <color name="shimmer_highlight">#FFF5F5FA</color>
+
+    <!-- Transparent -->
+    <color name="transparent">#00000000</color>
+    <color name="overlay_scrim">#80000000</color>
+</resources>

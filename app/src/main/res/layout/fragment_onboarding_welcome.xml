@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onboarding Screen 1: Welcome — Dark navy full screen -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/navy_primary">
+
+    <!-- Lightning bolt logo -->
+    <ImageView
+        android:id="@+id/welcome_logo"
+        android:layout_width="@dimen/onboarding_icon_size"
+        android:layout_height="@dimen/onboarding_icon_size"
+        android:src="@drawable/ic_lightning"
+        android:contentDescription="RizzAI"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/welcome_title"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:layout_constraintVertical_bias="0.35" />
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/welcome_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/welcome_title"
+        android:textSize="28sp"
+        android:textColor="@color/white"
+        android:fontFamily="sans-serif-bold"
+        android:textAlignment="center"
+        android:lineSpacingMultiplier="1.2"
+        android:paddingHorizontal="@dimen/spacing_xxl"
+        android:layout_marginTop="@dimen/spacing_xxl"
+        app:layout_constraintTop_toBottomOf="@id/welcome_logo"
+        app:layout_constraintBottom_toTopOf="@id/welcome_subtitle" />
+
+    <!-- Subtitle -->
+    <TextView
+        android:id="@+id/welcome_subtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/welcome_subtitle"
+        android:textSize="16sp"
+        android:textColor="@color/grey_medium"
+        android:textAlignment="center"
+        android:paddingHorizontal="@dimen/spacing_xxxl"
+        android:layout_marginTop="@dimen/spacing_lg"
+        app:layout_constraintTop_toBottomOf="@id/welcome_title"
+        app:layout_constraintBottom_toTopOf="@id/btn_get_started" />
+
+    <!-- Get Started button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_get_started"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/get_started"
+        android:layout_marginHorizontal="@dimen/spacing_xxl"
+        android:layout_marginBottom="@dimen/spacing_xxxl"
+        android:background="@drawable/rounded_button_white"
+        android:textColor="@color/navy_primary"
+        android:textSize="16sp"
+        android:fontFamily="sans-serif-medium"
+        android:paddingVertical="14dp"
+        app:backgroundTint="@color/white"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

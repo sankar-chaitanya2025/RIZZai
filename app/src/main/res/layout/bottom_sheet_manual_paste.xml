@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Manual Paste Fallback Bottom Sheet -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/rounded_bottom_sheet"
+    android:padding="@dimen/bottom_sheet_padding">
+
+    <!-- Drag handle -->
+    <View
+        android:layout_width="@dimen/drag_handle_width"
+        android:layout_height="@dimen/drag_handle_height"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/drag_handle"
+        android:layout_marginBottom="@dimen/spacing_xl" />
+
+    <!-- Title -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/paste_title"
+        android:textSize="18sp"
+        android:textColor="@color/navy_primary"
+        android:fontFamily="sans-serif-bold"
+        android:layout_marginBottom="@dimen/spacing_lg" />
+
+    <!-- Large multiline text input -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/input_paste_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spacing_sm"
+        style="@style/Widget.RizzAI.TextInput"
+        app:counterEnabled="true"
+        app:counterMaxLength="800"
+        xmlns:app="http://schemas.android.com/apk/res-auto">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/input_paste_text"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/paste_input_height"
+            android:hint="@string/paste_hint"
+            android:inputType="textMultiLine"
+            android:gravity="top|start"
+            android:scrollbars="vertical"
+            android:maxLength="800" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Tip text -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/paste_tip"
+        android:textSize="13sp"
+        android:textColor="@color/grey_text"
+        android:layout_marginBottom="@dimen/spacing_xl" />
+
+    <!-- Buttons row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="@dimen/spacing_lg">
+
+        <!-- Cancel button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_cancel_paste"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/cancel"
+            style="@style/Widget.RizzAI.Button.Outlined"
+            android:layout_marginEnd="@dimen/spacing_sm" />
+
+        <!-- Get Suggestions button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_get_suggestions_paste"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/get_suggestions"
+            style="@style/Widget.RizzAI.Button.Navy"
+            android:layout_marginStart="@dimen/spacing_sm" />
+    </LinearLayout>
+
+</LinearLayout>

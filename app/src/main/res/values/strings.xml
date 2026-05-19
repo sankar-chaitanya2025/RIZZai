@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RizzAI</string>
+
+    <!-- Main Activity -->
+    <string name="status_active">Overlay Active</string>
+    <string name="status_permission_required">Permission Required</string>
+    <string name="grant_permission">Grant Permission</string>
+    <string name="service_running">Service Running</string>
+    <string name="permission_explanation">RizzAI needs overlay permission to show the floating button over your chat apps. This lets you get reply suggestions without leaving your conversation.</string>
+    <string name="go_open_chat">Go open Instagram, WhatsApp, or any chat app and tap the floating button.</string>
+
+    <!-- Onboarding -->
+    <string name="welcome_title">Say the right thing.\nEvery time.</string>
+    <string name="welcome_subtitle">AI-powered reply suggestions for your DMs.</string>
+    <string name="get_started">Get Started</string>
+    <string name="style_title">How do you naturally talk?</string>
+    <string name="style_subtitle">We\'ll match your vibe, not ours.</string>
+    <string name="casual_label">Casual</string>
+    <string name="casual_desc">Relaxed and easy-going</string>
+    <string name="witty_label">Witty</string>
+    <string name="witty_desc">Sharp and funny</string>
+    <string name="direct_label">Direct</string>
+    <string name="direct_desc">Confident and clear</string>
+    <string name="deep_label">Deep</string>
+    <string name="deep_desc">Thoughtful and genuine</string>
+    <string name="continue_btn">Continue</string>
+    <string name="skip">Skip</string>
+    <string name="permission_title">One permission needed</string>
+    <string name="perm_bullet_1">Reads your screen only when YOU tap the button</string>
+    <string name="perm_bullet_2">Nothing stored on our servers. Ever.</string>
+    <string name="perm_bullet_3">Fully processed on your device</string>
+    <string name="api_key_title">Add your Grok API key</string>
+    <string name="api_key_subtitle">Get a free key at console.x.ai</string>
+    <string name="api_key_hint">sk-…</string>
+    <string name="start_rizzai">Start RizzAI</string>
+
+    <!-- Profile Bottom Sheet -->
+    <string name="who_talking_to">Who are you talking to?</string>
+    <string name="name_hint">e.g. Sarah, @sarah_ig</string>
+    <string name="how_met_hint">e.g. matched on Tinder, college friend</string>
+    <string name="interests_hint">e.g. gym, travel, coffee (comma separated)</string>
+    <string name="save_get_suggestions">Save &amp; Get Suggestions</string>
+    <string name="stored_locally">Stored only on your device. Never uploaded.</string>
+    <string name="name_required">Name is required</string>
+
+    <!-- Suggestions Bottom Sheet -->
+    <string name="reading_vibe">Reading the vibe…</string>
+    <string name="switch_person">Switch person</string>
+    <string name="powered_by">⚡ Grok</string>
+    <string name="copy">Copy</string>
+    <string name="copied_toast">Copied — now go get her.</string>
+    <string name="error_no_suggestions">Couldn\'t get suggestions. Check your connection.</string>
+    <string name="try_again">Try Again</string>
+    <string name="playful_label">[Playful]</string>
+    <string name="direct_reply_label">[Direct]</string>
+    <string name="chill_label">[Chill]</string>
+
+    <!-- Manual Paste -->
+    <string name="paste_title">Paste the chat manually</string>
+    <string name="paste_hint">Paste her message here, or the full conversation…</string>
+    <string name="paste_tip">Tip: Copy her last message (or the last few messages) and paste here.</string>
+    <string name="cancel">Cancel</string>
+    <string name="get_suggestions">Get Suggestions</string>
+    <string name="paste_manually">Paste manually instead</string>
+    <string name="trimmed_toast">Trimmed to last 800 characters for best results.</string>
+    <string name="paste_empty_error">Please paste some text first</string>
+
+    <!-- Profile Manager -->
+    <string name="your_conversations">Your Conversations</string>
+    <string name="all_data_local">All data stored locally on your device.</string>
+    <string name="add_new_person">Add New Person</string>
+    <string name="delete">Delete</string>
+    <string name="delete_confirm_title">Delete Profile</string>
+    <string name="delete_confirm_message">Delete %s\'s profile? This can\'t be undone.</string>
+
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="api_key_section">API Key</string>
+    <string name="change_api_key">Change API Key</string>
+    <string name="default_style">Default Style</string>
+    <string name="usage_stats">Usage Stats</string>
+    <string name="suggestions_this_month">Total suggestions generated this month: %d</string>
+    <string name="data_privacy">Data &amp; Privacy</string>
+    <string name="delete_all_profiles">Delete all profiles</string>
+    <string name="delete_all_confirm">Delete ALL profiles? This can\'t be undone.</string>
+    <string name="how_data_used">How your data is used</string>
+    <string name="about">About</string>
+    <string name="built_with_grok">Built with Grok AI by xAI</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="version_label">Version %s</string>
+
+    <!-- Privacy -->
+    <string name="privacy_title">How Your Data Is Used</string>
+    <string name="privacy_body">Your conversations are sent to Grok API for processing only. Nothing is stored on RizzAI servers. Profiles are saved only on your device and deleted when you uninstall the app.\n\nRizzAI does not collect, store, or share any personal data. All processing happens in real-time and nothing persists beyond your device.</string>
+
+    <!-- Edge Cases -->
+    <string name="ocr_failed">Couldn\'t read the chat clearly. Try again or paste manually.</string>
+    <string name="group_chat_detected">Looks like a group chat. Switch to a DM for better suggestions.</string>
+    <string name="supportive_mode">Switching to supportive mode.</string>
+    <string name="no_her_messages">Only your messages detected. Make sure the chat is visible on screen.</string>
+    <string name="capture_permission_needed">Screen capture permission needed.</string>
+    <string name="api_key_missing">API key not configured. Add it in RizzAI settings.</string>
+
+    <!-- Notification -->
+    <string name="notification_channel_name">RizzAI Overlay</string>
+    <string name="notification_title">RizzAI is ready</string>
+    <string name="notification_text">Tap the floating button in any chat for suggestions</string>
+
+    <!-- Engagement stages -->
+    <string name="stage_opener">Opening</string>
+    <string name="stage_building">Building rapport</string>
+    <string name="stage_escalating">Escalating</string>
+    <string name="stage_close">Closing</string>
+    <string name="stage_revival">Revival</string>
+</resources>

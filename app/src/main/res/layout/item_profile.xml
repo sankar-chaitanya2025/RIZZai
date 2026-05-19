@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Single profile item in RecyclerView -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/spacing_lg"
+    android:layout_marginVertical="@dimen/spacing_sm"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="2dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="@dimen/spacing_lg">
+
+        <!-- Circle avatar -->
+        <FrameLayout
+            android:layout_width="@dimen/avatar_size"
+            android:layout_height="@dimen/avatar_size"
+            android:layout_marginEnd="@dimen/spacing_md">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/circle_avatar_bg" />
+
+            <TextView
+                android:id="@+id/avatar_letter"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:textSize="@dimen/avatar_text_size"
+                android:textColor="@color/white"
+                android:fontFamily="sans-serif-bold" />
+        </FrameLayout>
+
+        <!-- Info column -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- Name row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="@dimen/spacing_xs">
+
+                <TextView
+                    android:id="@+id/profile_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="16sp"
+                    android:textColor="@color/navy_primary"
+                    android:fontFamily="sans-serif-bold"
+                    android:layout_marginEnd="@dimen/spacing_sm" />
+
+                <!-- Platform badge -->
+                <TextView
+                    android:id="@+id/platform_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="11sp"
+                    android:textColor="@color/white"
+                    android:fontFamily="sans-serif-medium"
+                    android:background="@drawable/platform_badge_bg"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="2dp" />
+            </LinearLayout>
+
+            <!-- Engagement bar -->
+            <ProgressBar
+                android:id="@+id/engagement_bar"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/engagement_bar_height"
+                android:layout_marginBottom="@dimen/spacing_xs"
+                android:max="10"
+                android:progress="5"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:progressDrawable="@drawable/engagement_progress" />
+
+            <!-- Stage label -->
+            <TextView
+                android:id="@+id/stage_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textColor="@color/grey_text" />
+        </LinearLayout>
+
+        <!-- Last active -->
+        <TextView
+            android:id="@+id/last_active"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="11sp"
+            android:textColor="@color/grey_text"
+            android:layout_marginStart="@dimen/spacing_sm" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
