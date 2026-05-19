@@ -115,6 +115,15 @@ class SuggestionsBottomSheet : BottomSheetDialogFragment() {
                 coordinator.copySuggestion(suggestion.replyText)
                 Handler(Looper.getMainLooper()).postDelayed({ dismiss() }, 600)
             }
+
+            // Long-press on the reply text also copies it
+            val textView = view.findViewById<TextView>(textId)
+            textView.setOnLongClickListener {
+                animateCopyButton(textView)
+                coordinator.copySuggestion(suggestion.replyText)
+                Handler(Looper.getMainLooper()).postDelayed({ dismiss() }, 600)
+                true
+            }
         }
 
         // Fade in cards
